@@ -65,6 +65,11 @@ footer{margin-top:56px;color:var(--mute);font-weight:600;font-size:13px}
 .fn figure img{width:100%;border-radius:26px;box-shadow:0 24px 50px -28px rgba(40,20,70,.5)}
 figcaption{text-align:center;color:var(--mute);font:600 12.5px Quicksand;margin-top:10px}
 @media (max-width:820px){.evo{grid-template-columns:1fr}.fn{grid-template-columns:1fr}.fn figure img{max-width:260px;display:block;margin:0 auto}}
+.sys{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table.vars{border:0;margin-top:6px}table.vars td{padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}table.vars td:first-child{width:42%}
+code{font:600 13px ui-monospace,Menlo,monospace;color:var(--p);background:var(--lav);padding:2px 6px;border-radius:6px}
+ul.states{list-style:none;display:grid;gap:8px;margin-top:6px}ul.states li{color:var(--ink2);font-weight:500;font-size:14px}ul.states li b{display:inline;font-size:14px;color:var(--ink)}
+@media (max-width:720px){.sys{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -92,6 +97,21 @@ figcaption{text-align:center;color:var(--mute);font:600 12.5px Quicksand;margin-
       <div class="card"><span class="n">4</span><b>Personal to every child</b><p>The name, she/he and the debate topic come from onboarding. Jiyu stalls at bedtime, so her example debate is “One more show” vs “Bed now”.</p></div>
       <div class="card"><span class="n">5</span><b>An honest price</b><p>The weekly price matches the other add-ons, and today’s total ($149.98 with the annual plan) is shown before the parent taps Add, so the charge is never a surprise.</p></div>
       <div class="card"><span class="n">6</span><b>Consistent with checkout</b><p>The add-on row now reads “+ Add” like its neighbours, and its moon icon has a small wave animation so the bedtime option feels calm and alive.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The system behind the screen</h2>
+    <p class="sub">Designed as a template for every family, built from TinyPal’s own patterns.</p>
+    <div class="sys">
+      <div class="card"><span class="n">A</span><b>Variables, filled from onboarding</b>
+        <table class="vars"><tr><td><code>{child}</code></td><td>Jiyu</td></tr><tr><td><code>{she/he}</code></td><td>she · her</td></tr><tr><td><code>{concern}</code></td><td>stalls at bedtime</td></tr><tr><td><code>{debate}</code></td><td>“One more show” vs “Bed now”</td></tr><tr><td><code>{price}</code></td><td>+$1.35/wk · $69.99/yr</td></tr><tr><td><code>{today}</code></td><td>plan + add-on = $149.98</td></tr></table>
+      </div>
+      <div class="card"><span class="n">B</span><b>Reused patterns</b><p>The same add-on sheet as WhatsApp and the specialist: media, title, two proofs, price row, one button. The same “+ Add / Added” chip and “More” link as the other checkout rows. Quicksand, TinyPal’s purple and lavender, and their own Kids footage.</p></div>
+      <div class="card"><span class="n">C</span><b>States</b>
+        <ul class="states"><li><b>Add-on row:</b> + Add → Added (tap again to remove) · total updates · confirmation message</li><li><b>Entry points:</b> + Add adds directly · More opens the paywall</li><li><b>Clips:</b> loop muted by default · one clip with sound at a time · everything mutes when the sheet closes</li><li><b>Option:</b> free first night (see below)</li></ul>
+      </div>
+      <div class="card"><span class="n">D</span><b>Accessibility</b><p>Clips start muted, since phones block autoplay with sound and parents may be beside a sleeping child. Every sound control has a label for screen readers. The moon animation stops when “reduce motion” is on. The whole sheet fits one phone screen without scrolling.</p></div>
     </div>
   </section>
 
