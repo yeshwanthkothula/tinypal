@@ -68,8 +68,6 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .chip.added{background:#E9DDF6;border-color:#E9DDF6;color:var(--p)}
 .inplan{font:700 11px Quicksand;color:var(--green);background:var(--greenbg);border-radius:8px;padding:4px 8px}
 .finep{font:500 11.5px Quicksand;color:var(--mute);margin:12px 0 0}
-.pulse{position:relative}
-.pulse::after{content:"";position:absolute;inset:-6px -8px;border-radius:10px;border:2px solid var(--p);opacity:0;animation:ring 2.4s ease-out infinite}
 @keyframes ring{0%{opacity:.8;transform:scale(.92)}70%{opacity:0;transform:scale(1.08)}100%{opacity:0}}
 .foot{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:14px 22px 30px;z-index:20}
 .today{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
@@ -252,6 +250,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sdur{position:absolute;left:8px;bottom:9px;font:700 10px Quicksand;color:#fff;background:rgba(20,30,60,.55);padding:3px 7px;border-radius:999px}
 .sbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.35)}
 .sbar i{display:block;height:100%;width:0;background:var(--gold)}
+.more,.chip{outline:none;-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
