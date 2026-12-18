@@ -370,7 +370,7 @@ const sheet=$('#sheet'),scrim=$('#scrim');let added=false;
 function openSheet(){sheet.classList.add('show');scrim.classList.add('show');$('#shScroll').scrollTop=0}
 function closeSheet(){sheet.classList.remove('show');scrim.classList.remove('show');stop()}
 $('#openMore').onclick=openSheet; scrim.onclick=closeSheet; $('#closeX').onclick=closeSheet; 
-$('#getBtn').onclick=()=>{ if(added){setAdded(false)} else openSheet() };
+$('#getBtn').onclick=()=>{ if(added){setAdded(false);return} setAdded(true);const t=$('#toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200) };
 $('#addBtn').onclick=()=>{setAdded(true);closeSheet();const t=$('#toast');setTimeout(()=>{t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)},450)};
 function setAdded(v){added=v;const g=$('#getBtn');g.textContent=v?'Added':'+ Add';g.classList.toggle('added',v);
   $('#addedCount').textContent=v?'1 added':'None added';
