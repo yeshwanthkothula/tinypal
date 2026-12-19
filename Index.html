@@ -299,14 +299,11 @@ html.embed .status{display:flex!important}html.embed .island,html.embed .homebar
 
 .tscrim{position:absolute;inset:0;background:rgba(24,18,38,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
 .tscrim.show{opacity:1;pointer-events:auto}
-.tsheet{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:30px;z-index:55;padding:20px 20px 12px;transform:translateY(115%);transition:transform .45s cubic-bezier(.2,.85,.2,1);box-shadow:0 -10px 40px -10px rgba(40,20,70,.35)}
+.tsheet{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:30px;z-index:55;padding:22px 20px 12px;text-align:center;transform:translateY(115%);transition:transform .45s cubic-bezier(.2,.85,.2,1);box-shadow:0 -10px 40px -10px rgba(40,20,70,.35)}
 .tsheet.show{transform:none}
-.ts-head{display:flex;gap:12px;align-items:center;margin-bottom:14px}
-.ts-ic{width:46px;height:46px;border-radius:14px;background:#EEF3F6;display:grid;place-items:center;flex:0 0 auto}
-.ts-head b{display:block;font:700 16px/1.25 Quicksand}.ts-head small{display:block;font:600 12px Quicksand;color:var(--p);margin-top:2px}
-.ts-row{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font:600 13.5px Quicksand;color:var(--mute)}
-.ts-row i{font-style:normal}.ts-row b{font:700 14.5px Quicksand;color:var(--ink)}
-.ts-note{font:500 11.5px/1.4 Quicksand;color:var(--mute);margin:6px 0 14px}
+.ts-ic{width:56px;height:56px;border-radius:18px;background:#EEF3F6;display:grid;place-items:center;margin:4px auto 12px}
+.ts-h{font:700 24px/1.2 Quicksand;text-align:center;margin:0}
+.ts-sub{font:500 13.5px/1.5 Quicksand;color:var(--mute);text-align:center;margin:6px 0 18px}
 .ts-no{display:block;width:100%;padding:12px 0 4px;font:700 13.5px Quicksand;color:var(--p);background:none}
 .cta.done{background:#2E9E6B!important}
 .freetag.on{background:#E3F4EA;color:#23704A}
@@ -347,12 +344,10 @@ html.embed .status{display:flex!important}html.embed .island,html.embed .homebar
       <div class="scrim" id="scrim"></div>
       <div class="tscrim" id="tScrim"></div>
       <div class="tsheet" id="tSheet" role="dialog" aria-label="Start free trial">
-        <div class="ts-head"><span class="ts-ic"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii03IC03IDM4IDM4IiB3aWR0aD0iMzgiIGhlaWdodD0iMzgiPjxzdHlsZT4ubXthbmltYXRpb246Ym9iIDMuMnMgZWFzZS1pbi1vdXQgaW5maW5pdGU7dHJhbnNmb3JtLW9yaWdpbjoxNXB4IDlweH0ud3thbmltYXRpb246ZmxvdyAyLjRzIGxpbmVhciBpbmZpbml0ZX1Aa2V5ZnJhbWVzIGZsb3d7dG97dHJhbnNmb3JtOnRyYW5zbGF0ZVgoLTkuNnB4KX19QGtleWZyYW1lcyBib2J7MCUsMTAwJXt0cmFuc2Zvcm06dHJhbnNsYXRlWSgwKSByb3RhdGUoMCl9NTAle3RyYW5zZm9ybTp0cmFuc2xhdGVZKC0xLjFweCkgcm90YXRlKC00ZGVnKX19QG1lZGlhIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOnJlZHVjZSl7Lm0sLnd7YW5pbWF0aW9uOm5vbmV9fTwvc3R5bGU+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9Ii43OCIgc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD48bWFzayBpZD0iYyIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iMSIgeT0iMTUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMCI+PHJlY3QgeD0iMSIgeT0iMTUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMCIgZmlsbD0idXJsKCNnKSIvPjwvbWFzaz48L2RlZnM+PHBhdGggY2xhc3M9Im0iIGQ9Ik0xNS41IDMuNWE2LjUgNi41IDAgMSAwIDUgOS42QTUuMiA1LjIgMCAwIDEgMTUuNSAzLjVaIiBmaWxsPSJub25lIiBzdHJva2U9IiM0RjdEOTYiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48ZyBtYXNrPSJ1cmwoI2MpIj48cGF0aCBjbGFzcz0idyIgZD0iTS03LjEgMjBjMS42LTEuNCAzLjItMS40IDQuOCAwczMuMiAxLjQgNC44IDAgYzEuNi0xLjQgMy4yLTEuNCA0LjggMHMzLjIgMS40IDQuOCAwIGMxLjYtMS40IDMuMi0xLjQgNC44IDBzMy4yIDEuNCA0LjggMCBjMS42LTEuNCAzLjItMS40IDQuOCAwczMuMiAxLjQgNC44IDAgYzEuNi0xLjQgMy4yLTEuNCA0LjggMHMzLjIgMS40IDQuOCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0RjdEOTYiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PC9zdmc+" width="30" alt=""></span><div><b>Jiyu’s bedtime partner</b><small>Its own plan, separate from Family</small></div></div>
-        <div class="ts-row"><span>Today</span><b>Free</b></div>
-        <div class="ts-row"><span>Free nights</span><b>3</b></div>
-        <div class="ts-row"><span>From <i id="tsDate">22 Dec</i></span><b>$69.99/yr</b></div>
-        <p class="ts-note">We’ll remind you the day before. Cancel anytime in Settings.</p>
-        <button class="cta" id="tsGo">Start 3 free nights</button>
+        <span class="ts-ic"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii03IC03IDM4IDM4IiB3aWR0aD0iMzgiIGhlaWdodD0iMzgiPjxzdHlsZT4ubXthbmltYXRpb246Ym9iIDMuMnMgZWFzZS1pbi1vdXQgaW5maW5pdGU7dHJhbnNmb3JtLW9yaWdpbjoxNXB4IDlweH0ud3thbmltYXRpb246ZmxvdyAyLjRzIGxpbmVhciBpbmZpbml0ZX1Aa2V5ZnJhbWVzIGZsb3d7dG97dHJhbnNmb3JtOnRyYW5zbGF0ZVgoLTkuNnB4KX19QGtleWZyYW1lcyBib2J7MCUsMTAwJXt0cmFuc2Zvcm06dHJhbnNsYXRlWSgwKSByb3RhdGUoMCl9NTAle3RyYW5zZm9ybTp0cmFuc2xhdGVZKC0xLjFweCkgcm90YXRlKC00ZGVnKX19QG1lZGlhIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOnJlZHVjZSl7Lm0sLnd7YW5pbWF0aW9uOm5vbmV9fTwvc3R5bGU+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9Ii43OCIgc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD48bWFzayBpZD0iYyIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iMSIgeT0iMTUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMCI+PHJlY3QgeD0iMSIgeT0iMTUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMCIgZmlsbD0idXJsKCNnKSIvPjwvbWFzaz48L2RlZnM+PHBhdGggY2xhc3M9Im0iIGQ9Ik0xNS41IDMuNWE2LjUgNi41IDAgMSAwIDUgOS42QTUuMiA1LjIgMCAwIDEgMTUuNSAzLjVaIiBmaWxsPSJub25lIiBzdHJva2U9IiM0RjdEOTYiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48ZyBtYXNrPSJ1cmwoI2MpIj48cGF0aCBjbGFzcz0idyIgZD0iTS03LjEgMjBjMS42LTEuNCAzLjItMS40IDQuOCAwczMuMiAxLjQgNC44IDAgYzEuNi0xLjQgMy4yLTEuNCA0LjggMHMzLjIgMS40IDQuOCAwIGMxLjYtMS40IDMuMi0xLjQgNC44IDBzMy4yIDEuNCA0LjggMCBjMS42LTEuNCAzLjItMS40IDQuOCAwczMuMiAxLjQgNC44IDAgYzEuNi0xLjQgMy4yLTEuNCA0LjggMHMzLjIgMS40IDQuOCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0RjdEOTYiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PC9zdmc+" width="34" alt=""></span>
+        <h3 class="ts-h">3 nights free</h3>
+        <p class="ts-sub">Then $69.99/yr from <span id="tsDate">22 Dec</span>.<br>Separate from Family. Cancel anytime.</p>
+        <button class="cta" id="tsGo">Start free trial</button>
         <button class="ts-no" id="tsNo">Not now</button>
       </div>
       <!-- ============ THE PAYWALL ============ -->
@@ -459,7 +454,7 @@ function openTrial(){$('#tsDate').textContent=trialEnd;$('#tScrim').classList.ad
 function closeTrial(){$('#tScrim').classList.remove('show');$('#tSheet').classList.remove('show')}
 $('#tScrim').onclick=closeTrial;$('#tsNo').onclick=closeTrial;
 $('#tsGo').onclick=()=>{const b=$('#tsGo');if(b.disabled)return;b.disabled=true;b.classList.add('done');b.innerHTML='<svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Trial started';
-  setTimeout(()=>{closeTrial();const wasOpen=sheet.classList.contains('show');if(wasOpen)closeSheet();TRIAL=true;refresh();setTimeout(()=>celebrate('bed'),wasOpen?420:200);setTimeout(()=>{b.disabled=false;b.classList.remove('done');b.textContent='Start 3 free nights'},600)},650)};
+  setTimeout(()=>{closeTrial();const wasOpen=sheet.classList.contains('show');if(wasOpen)closeSheet();TRIAL=true;refresh();setTimeout(()=>celebrate('bed'),wasOpen?420:200);setTimeout(()=>{b.disabled=false;b.classList.remove('done');b.textContent='Start free trial'},600)},650)};
 $('#getBtn').onclick=()=>{if(TRIAL){TRIAL=false;refresh();return}openTrial()};
 $$('[data-add]').forEach(b=>b.onclick=()=>toggle(b.dataset.add));
 $('#addBtn').onclick=()=>{if(TRIAL){closeSheet();return}openTrial()};
