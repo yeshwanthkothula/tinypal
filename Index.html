@@ -51,12 +51,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .screen{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
 /* ---------- checkout (their screen, recreated) ---------- */
-.co{background:linear-gradient(180deg,#F5EFFB 0%,#FBF8F5 40%,#fff 60%);min-height:100%;padding:62px 22px 150px}
+.co{background:linear-gradient(180deg,#F5EFFB 0%,#FBF8F5 40%,#fff 60%);min-height:100%;padding:62px 22px 172px}
 .back{width:32px;height:32px;display:grid;place-items:center;color:var(--p);margin-left:-6px}
 .co h2{font:700 25px/1.28 Quicksand;margin:12px 0 18px;letter-spacing:-.2px}
 .plan{display:flex;align-items:center;gap:12px;border:1.5px solid #CEBEDD;border-radius:16px;padding:12px 14px;background:linear-gradient(100deg,#FFF6EC,#F7E9F8 50%,#E9E2FB)}
 .tick{width:22px;height:22px;border-radius:22px;background:#59A87C;display:grid;place-items:center;flex:0 0 auto}
-.plan .t{flex:1;font:700 13px/1.35 Quicksand}.plan .t small{display:block;font:500 11px Quicksand;color:var(--mute)}
+.plan .t{flex:1;min-width:0;font:700 13px/1.35 Quicksand;white-space:nowrap;letter-spacing:-.1px}.plan .t small{display:block;font:500 11px Quicksand;color:var(--mute)}
 .plan .ch{font:700 14px Quicksand;color:var(--ink2);border-left:1px solid #DCCFEA;padding-left:14px}
 .team{margin:28px -22px 0;padding:22px 22px 0;border-top:1px solid var(--line);background:#FCFBFE}
 .team-h{display:flex;justify-content:space-between;align-items:baseline}
@@ -291,6 +291,8 @@ html.embed .phone{width:390px!important;height:844px!important;border-radius:52p
 html.embed .device{padding:11px!important;border-radius:63px!important;background:linear-gradient(140deg,#E8DCF5 0%,#C7B2E3 22%,#AE95D3 48%,#CFBDE8 70%,#A28AC8 100%)!important}
 html.embed .device .btn{display:block!important}
 html.embed .status{display:flex!important}html.embed .island,html.embed .homebar{display:block!important}
+
+.then{font:500 12px/1.4 Quicksand;color:var(--mute);margin:-6px 0 10px;text-align:right;white-space:nowrap}.then b{font-weight:700;color:var(--ink)}.then[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -322,7 +324,7 @@ html.embed .status{display:flex!important}html.embed .island,html.embed .homebar
           </div>
         </div>
       </div>
-      <div class="foot"><div class="today"><span>Today</span><b id="todayAmt">$79.99<small id="todaySub">Annual plan only</small></b></div><button class="cta" id="mainCta">Continue with Annual · $79.99</button></div>
+      <div class="foot"><div class="today"><span>Today</span><b id="todayAmt">$79.99<small id="todaySub">Annual plan only</small></b></div><p class="then" id="thenLine" hidden></p><button class="cta" id="mainCta">Continue with Annual · $79.99</button></div>
       <div class="toast" id="toast" role="status" aria-live="polite"><span class="tic" id="tIcon"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii03IC03IDM4IDM4IiB3aWR0aD0iMzgiIGhlaWdodD0iMzgiPjxzdHlsZT4ubXthbmltYXRpb246Ym9iIDMuMnMgZWFzZS1pbi1vdXQgaW5maW5pdGU7dHJhbnNmb3JtLW9yaWdpbjoxNXB4IDlweH0ud3thbmltYXRpb246ZmxvdyAyLjRzIGxpbmVhciBpbmZpbml0ZX1Aa2V5ZnJhbWVzIGZsb3d7dG97dHJhbnNmb3JtOnRyYW5zbGF0ZVgoLTkuNnB4KX19QGtleWZyYW1lcyBib2J7MCUsMTAwJXt0cmFuc2Zvcm06dHJhbnNsYXRlWSgwKSByb3RhdGUoMCl9NTAle3RyYW5zZm9ybTp0cmFuc2xhdGVZKC0xLjFweCkgcm90YXRlKC00ZGVnKX19QG1lZGlhIChwcmVmZXJzLXJlZHVjZWQtbW90aW9uOnJlZHVjZSl7Lm0sLnd7YW5pbWF0aW9uOm5vbmV9fTwvc3R5bGU+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeDI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PHN0b3Agb2Zmc2V0PSIuMjIiIHN0b3AtY29sb3I9IiNmZmYiLz48c3RvcCBvZmZzZXQ9Ii43OCIgc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9saW5lYXJHcmFkaWVudD48bWFzayBpZD0iYyIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iMSIgeT0iMTUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMCI+PHJlY3QgeD0iMSIgeT0iMTUiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMCIgZmlsbD0idXJsKCNnKSIvPjwvbWFzaz48L2RlZnM+PHBhdGggY2xhc3M9Im0iIGQ9Ik0xNS41IDMuNWE2LjUgNi41IDAgMSAwIDUgOS42QTUuMiA1LjIgMCAwIDEgMTUuNSAzLjVaIiBmaWxsPSJub25lIiBzdHJva2U9IiM0RjdEOTYiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48ZyBtYXNrPSJ1cmwoI2MpIj48cGF0aCBjbGFzcz0idyIgZD0iTS03LjEgMjBjMS42LTEuNCAzLjItMS40IDQuOCAwczMuMiAxLjQgNC44IDAgYzEuNi0xLjQgMy4yLTEuNCA0LjggMHMzLjIgMS40IDQuOCAwIGMxLjYtMS40IDMuMi0xLjQgNC44IDBzMy4yIDEuNCA0LjggMCBjMS42LTEuNCAzLjItMS40IDQuOCAwczMuMiAxLjQgNC44IDAgYzEuNi0xLjQgMy4yLTEuNCA0LjggMHMzLjIgMS40IDQuOCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0RjdEOTYiIHN0cm9rZS13aWR0aD0iMS42IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PC9zdmc+" width="30" alt=""></span><div><b id="tTitle">Bedtime partner added.</b><br><span id="tMsg">Jiyu’s first story is ready tonight.</span></div></div>
 
       <div class="scrim" id="scrim"></div>
@@ -414,7 +416,7 @@ const money=n=>'$'+n.toFixed(2);
 function refresh(){const tot=[...ADDED].filter(k=>k!=='bed').reduce((t,k)=>t+PRICE[k],BASE),n=ADDED.size;added=ADDED.has('bed');
   $$('[data-id]').forEach(r=>{const id=r.dataset.id,btn=id==='bed'?$('#getBtn'):r.querySelector('[data-add]');if(!btn)return;const on=ADDED.has(id);btn.textContent=on?'Added':'+ Add';btn.classList.toggle('added',on)});
   $('#addedCount').textContent=n?n+' added':'None added';
-  $('#todayAmt').firstChild.textContent=money(tot);$('#todaySub').textContent=n?n+(n>1?' add-ons':' add-on')+(ADDED.has('bed')?' · 2 nights free':''):'Annual plan only';
+  $('#todayAmt').firstChild.textContent=money(tot);{const tl=$('#thenLine');if(ADDED.has('bed')){const d=new Date();d.setDate(d.getDate()+2);const ds=d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});tl.innerHTML='Then <b>$69.99/yr</b> from '+ds+' · cancel anytime';tl.hidden=false}else tl.hidden=true}$('#todaySub').textContent=n?n+(n>1?' add-ons':' add-on')+(ADDED.has('bed')?' · 2 nights free':''):'Annual plan only';
   $('#mainCta').textContent=n?'Continue · '+money(tot):'Continue with Annual · $79.99'}
 function toggle(id){if(ADDED.has(id)){ADDED.delete(id);refresh();return}ADDED.add(id);refresh();celebrate(id)}
 function setAdded(v){v?ADDED.add('bed'):ADDED.delete('bed');refresh()}
