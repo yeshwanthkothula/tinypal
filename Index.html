@@ -440,7 +440,7 @@ if($('#wave'))mkWave($('#wave'));$$('.w2').forEach(mkWave);
 const sheet=$('#sheet'),scrim=$('#scrim');let added=false;
 function openSheet(){sheet.classList.add('show');scrim.classList.add('show');$('#shScroll').scrollTop=0}
 function closeSheet(){sheet.classList.remove('show');scrim.classList.remove('show');stop()}
-$('#openMore').onclick=openSheet; scrim.onclick=closeSheet; $('#closeX').onclick=closeSheet; 
+$('#openMore').onclick=()=>{openSheet();const b=document.querySelector('.hv .snd');if(b&&!b.classList.contains('on'))b.click()}; scrim.onclick=closeSheet; $('#closeX').onclick=closeSheet; 
 const PRICE={wa:39.99,sp:479.88},BASE=79.99,ADDED=new Set();let TRIAL=false;
 const trialEnd=(()=>{const d=new Date();d.setDate(d.getDate()+3);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})})();
 const MSG={bed:['3 free nights started.','Jiyu’s first story is ready tonight.'],wa:['Tinu on WhatsApp added.','Jiyu’s family can now ask Tinu on WhatsApp.'],sp:['A child specialist added.','A specialist is now on Jiyu’s team.']};
@@ -492,8 +492,8 @@ if(location.hash==='#paywall')setTimeout(openSheet,300);
 if(location.hash==='#ideas')$$('.tab')[1].click();
 // sound: one clip plays with its original audio at a time
 (()=>{const btns=$$('.snd');const vidOf=b=>b.parentElement.querySelector('video');
-function mute(){btns.forEach(b=>{vidOf(b).muted=true;b.classList.remove('on');b.setAttribute('aria-label','Turn sound on')})}
-btns.forEach(b=>b.onclick=e=>{e.stopPropagation();const v=vidOf(b),was=b.classList.contains('on');mute();if(was)return;v.muted=false;v.currentTime=0;v.play();b.classList.add('on');b.setAttribute('aria-label','Turn sound off')});
+function mute(){btns.forEach(b=>{vidOf(b).muted=true;b.classList.remove('on');b.setAttribute('aria-label','Turn sound on');const t=b.querySelector('span');if(t)t.textContent='Sound'})}
+btns.forEach(b=>b.onclick=e=>{e.stopPropagation();const v=vidOf(b),was=b.classList.contains('on');mute();if(was)return;v.muted=false;v.currentTime=0;v.play();b.classList.add('on');b.setAttribute('aria-label','Turn sound off');const t=b.querySelector('span');if(t)t.textContent='Mute'});
 const c=closeSheet;window.closeSheet=closeSheet=function(){mute();c()};$('#closeX').onclick=closeSheet;scrim.onclick=closeSheet;})();
 
 // fit the whole phone, notes link and byline inside the window on laptops/desktops
