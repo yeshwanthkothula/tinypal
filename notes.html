@@ -76,6 +76,14 @@ table.rounds td:last-child{font-weight:600}
 .landed{background:#F6F1FC;border:1px solid #ECE3F8;border-radius:18px;padding:18px 20px;margin-top:8px}
 .landed>b{display:block;font:700 15px Quicksand;margin-bottom:8px}
 @media (max-width:640px){table.rounds,table.rounds tbody,table.rounds tr,table.rounds td{display:block;width:auto!important}table.rounds tr:first-child{display:none}table.rounds tr{background:#fff;border:1px solid #EFEAF4;border-radius:14px;padding:10px 14px;margin-bottom:10px}table.rounds td{border:0;padding:3px 0}table.rounds td::before{content:attr(data-l);display:block;font:700 10.5px Quicksand;text-transform:uppercase;letter-spacing:.06em;color:#8a8398}table.rounds td:first-child::before{display:inline;margin-right:6px}}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.ctas .cta{margin-top:0}
+.cta.ghost{background:#fff!important;color:#5B3A8E!important;border:1px solid #DCD2E8;box-shadow:none!important}
+.tldr{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 24px}
+.tl-h{display:block;font:700 12px Quicksand;letter-spacing:.12em;text-transform:uppercase;color:#7A5BB0;margin-bottom:6px}
+.tl-row{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:10px 0;border-top:1px solid #F0EBF5}
+.tl-row:first-of-type{border-top:0}
+.tl-row b{font:700 14.5px/1.5 Quicksand}.tl-row p{font:500 14.5px/1.55 Quicksand;color:var(--ink2);margin:0}
+@media (max-width:640px){.tl-row{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
 <body>
@@ -83,7 +91,14 @@ table.rounds td:last-child{font-weight:600}
   <span class="eyebrow">TinyPal Kids · design assignment</span>
   <h1>Jiyu’s bedtime partner — the paywall</h1>
   <p class="lead">One screen that opens when a parent taps “More” on the bedtime partner add-on at checkout. These notes explain the thinking behind it, how it changed, and three ideas for introducing TinyPal Kids to new parents.</p>
-  <a class="cta" href="Index.html">Open the prototype →</a>
+  <div class="ctas"><a class="cta" href="Index.html">Open the prototype →</a><a class="cta ghost" href="walkthrough.mp4">▶ Watch the 1-minute walkthrough</a></div>
+
+  <div class="tldr">
+    <span class="tl-h">In short</span>
+    <div class="tl-row"><b>The problem</b><p>At checkout, a parent sees “Jiyu’s bedtime partner, $1.35/wk” and has no idea what it is. Nobody reads a long page mid-checkout.</p></div>
+    <div class="tl-row"><b>My answer</b><p>One screen that shows the product working, in TinyPal’s own videos: Jiyu picks her story, a short debate about her concern, then Tinu’s calm story. One promise: “Bedtime stories that teach, without the lecture.”</p></div>
+    <div class="tl-row"><b>Why it works</b><p>It sells the parent’s outcome, proves it with the real product, and lets them try 3 nights free in one tap, billed apart from the Family plan, as TinyPal confirmed.</p></div>
+  </div>
 
   <div class="hero">
     <div class="quote">
