@@ -32,7 +32,18 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sign{margin-top:18px;font:600 12px/1.5 Quicksand;color:var(--mute)}
 /* ---------- phone ---------- */
 .phone{width:390px;height:844px;border-radius:52px;background:#fff;position:relative;overflow:hidden;flex:0 0 auto;
-  box-shadow:0 0 0 10px #17151c,0 0 0 11px #2c2933,0 40px 80px -20px rgba(40,20,70,.45)}
+  box-shadow:0 0 0 6px #0c0b0f}
+/* iPhone 17 · Lavender: thin black border + aluminium band + side buttons */
+.device{position:relative;flex:0 0 auto;padding:11px;border-radius:63px;
+  background:linear-gradient(140deg,#E8DCF5 0%,#C7B2E3 22%,#AE95D3 48%,#CFBDE8 70%,#A28AC8 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 0 0 2.5px rgba(110,85,150,.22),0 1px 0 rgba(255,255,255,.4),0 40px 80px -22px rgba(60,35,100,.5),0 12px 26px -12px rgba(60,35,100,.35)}
+.device .btn{position:absolute;width:4px;border-radius:3px;background:linear-gradient(90deg,#9479BD,#D3C2EA 55%,#AD95D2)}
+.device .btn.l{left:-3px}.device .btn.r{right:-3px}
+.device .b-action{top:158px;height:34px}
+.device .b-volup{top:222px;height:64px}
+.device .b-voldn{top:298px;height:64px}
+.device .b-power{top:246px;height:102px}
+.device .b-cam{top:470px;height:58px;width:3px;right:-2px!important;background:linear-gradient(90deg,#8f7cab,#b6a4cf)}
 .status.light{color:#fff}.status.light svg *{fill:#fff}
 .status{position:absolute;left:0;right:0;top:0;height:50px;display:flex;justify-content:space-between;align-items:center;padding:0 32px 0 36px;font:700 15px Quicksand;z-index:40;pointer-events:none}
 .island{position:absolute;left:50%;top:11px;width:122px;height:35px;margin-left:-61px;background:#000;border-radius:20px;z-index:41}
@@ -182,6 +193,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @media (max-width:420px){
   .page{padding:0}
   .phone{width:100vw;height:100svh;border-radius:0;box-shadow:none}
+  .device{padding:0;background:none;box-shadow:none;border-radius:0}
+  .device .btn{display:none}
   .status,.island,.homebar{display:none}
   .notes{padding:20px}
 }
@@ -274,14 +287,17 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 html.embed,html.embed body{background:transparent!important;overflow:hidden}
 html.embed .page{padding:0!important;gap:0!important;min-height:100vh;height:100vh;justify-content:center;align-items:center;flex-direction:column}
 html.embed .notes-link,html.embed .byline{display:none!important}
-html.embed .phone{width:390px!important;height:844px!important;border-radius:52px!important}
+html.embed .phone{width:390px!important;height:844px!important;border-radius:52px!important;box-shadow:0 0 0 6px #0c0b0f!important}
+html.embed .device{padding:11px!important;border-radius:63px!important;background:linear-gradient(140deg,#E8DCF5 0%,#C7B2E3 22%,#AE95D3 48%,#CFBDE8 70%,#A28AC8 100%)!important}
+html.embed .device .btn{display:block!important}
 html.embed .status{display:flex!important}html.embed .island,html.embed .homebar{display:block!important}
 </style>
 </head>
 <body>
 <div class="page">
   <!-- ================= PHONE ================= -->
-  <div class="phone" id="phone">
+  <div class="device" id="device"><i class="btn l b-action"></i><i class="btn l b-volup"></i><i class="btn l b-voldn"></i><i class="btn r b-power"></i><i class="btn r b-cam"></i>
+<div class="phone" id="phone">
     <div class="island"></div>
     <div class="status"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#000"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#000"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#000"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#000"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#000"/><rect x="24" y="4" width="2" height="4" rx="1" fill="#000" opacity=".4"/></svg></span></div>
 
@@ -372,7 +388,7 @@ html.embed .status{display:flex!important}html.embed .island,html.embed .homebar
       <div class="ideanav" id="ideanav"><button class="on"></button><button></button><button></button></div>
     </div>
     <div class="homebar"></div>
-  </div>
+  </div></div><!-- /device -->
   <a class="notes-link" href="notes.html">Design notes · process · intro ideas →</a>
   <p class="byline">Yeshwanth Kothula · Product designer</p>
 
@@ -440,8 +456,8 @@ btns.forEach(b=>b.onclick=e=>{e.stopPropagation();const v=vidOf(b),was=b.classLi
 const c=closeSheet;window.closeSheet=closeSheet=function(){mute();c()};$('#closeX').onclick=closeSheet;scrim.onclick=closeSheet;})();
 
 // fit the whole phone, notes link and byline inside the window on laptops/desktops
-function fitPhone(){const p=$('#phone');if(document.documentElement.classList.contains('embed')){p.style.zoom=Math.min(innerWidth/398,innerHeight/852);return}if(innerWidth<=420){p.style.zoom='';return}
-  const reserve=22+18+16+42+16+20+22; const s=Math.min(1,Math.max(.55,(innerHeight-reserve)/864));p.style.zoom=s}
+function fitPhone(){const p=$('#device');if(document.documentElement.classList.contains('embed')){p.style.zoom=Math.min(innerWidth/420,innerHeight/876);return}if(innerWidth<=420){p.style.zoom='';return}
+  const reserve=22+18+16+42+16+20+22; const s=Math.min(1,Math.max(.55,(innerHeight-reserve)/870));p.style.zoom=s}
 addEventListener('resize',fitPhone);fitPhone();
 </script>
 </body>
