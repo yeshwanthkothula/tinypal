@@ -271,6 +271,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .tic img{width:26px}.tic svg{width:18px;height:18px}
 .byline{font:600 13px Quicksand;color:var(--mute);margin-top:-8px}
 @media (max-width:420px){.byline{margin:-12px auto 28px;text-align:center}}
+@media (min-width:421px){.page{padding:22px 24px 18px!important;gap:16px!important;min-height:100vh;justify-content:center}}
 </style>
 </head>
 <body>
@@ -434,6 +435,10 @@ function mute(){btns.forEach(b=>{vidOf(b).muted=true;b.classList.remove('on');b.
 btns.forEach(b=>b.onclick=e=>{e.stopPropagation();const v=vidOf(b),was=b.classList.contains('on');mute();if(was)return;v.muted=false;v.currentTime=0;v.play();b.classList.add('on');b.setAttribute('aria-label','Turn sound off')});
 const c=closeSheet;window.closeSheet=closeSheet=function(){mute();c()};$('#closeX').onclick=closeSheet;scrim.onclick=closeSheet;})();
 
+// fit the whole phone, notes link and byline inside the window on laptops/desktops
+function fitPhone(){const p=$('#phone');if(innerWidth<=420){p.style.zoom='';return}
+  const reserve=22+18+16+42+16+20+22; const s=Math.min(1,Math.max(.55,(innerHeight-reserve)/864));p.style.zoom=s}
+addEventListener('resize',fitPhone);fitPhone();
 </script>
 </body>
 </html>
