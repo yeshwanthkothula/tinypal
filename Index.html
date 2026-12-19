@@ -427,7 +427,7 @@ function refresh(){const tot=[...ADDED].reduce((t,k)=>t+PRICE[k],BASE),n=ADDED.s
   {const g=$('#getBtn');g.textContent=TRIAL?'Trial on':'3 nights free';g.classList.toggle('added',TRIAL);g.classList.toggle('try',!TRIAL)}
   {const ab=$('#addBtn');if(ab&&!ab.disabled)ab.textContent=TRIAL?'Trial on · free until '+trialEnd:'Try 3 nights free'}
   $('#addedCount').textContent=n?n+' added':'None added';
-  $('#todayAmt').firstChild.textContent=money(tot);$('#todaySub').textContent=m?m+(m>1?' add-ons':' add-on'):'Annual plan only';
+  $('#todayAmt').firstChild.textContent=money(tot);$('#todaySub').textContent=(m?m+(m>1?' add-ons':' add-on'):'Annual plan')+(TRIAL?' · bedtime trial free':m?'':' only');
   $('#mainCta').textContent=m?'Continue · '+money(tot):'Continue with Annual · $79.99'}
 function toggle(id){if(ADDED.has(id)){ADDED.delete(id);refresh();return}ADDED.add(id);refresh();celebrate(id)}
 function setAdded(v){TRIAL=!!v;refresh()}
